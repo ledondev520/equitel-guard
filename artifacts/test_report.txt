@@ -1,0 +1,55 @@
+test_contrast_normal_and_high (test_accessibility.PageChecks.test_contrast_normal_and_high) ... ok
+test_export_uses_text_nodes (test_accessibility.PageChecks.test_export_uses_text_nodes) ... ok
+test_external_dependencies_absent (test_accessibility.PageChecks.test_external_dependencies_absent) ... ok
+test_ids_and_references (test_accessibility.PageChecks.test_ids_and_references) ... ok
+test_keyboard_and_target_size (test_accessibility.PageChecks.test_keyboard_and_target_size) ... ok
+test_labels_and_toggle_state (test_accessibility.PageChecks.test_labels_and_toggle_state) ... ok
+test_landmarks_language_and_skip (test_accessibility.PageChecks.test_landmarks_language_and_skip) ... ok
+test_live_status_and_error (test_accessibility.PageChecks.test_live_status_and_error) ... ok
+test_no_animation_or_automatic_speech (test_accessibility.PageChecks.test_no_animation_or_automatic_speech) ... ok
+test_all_joint_profiles_preserve_clean_outcome (test_engine.DecisionTests.test_all_joint_profiles_preserve_clean_outcome) ... ok
+test_boundary_inclusive (test_engine.DecisionTests.test_boundary_inclusive) ... ok
+test_context_and_review_order (test_engine.DecisionTests.test_context_and_review_order) ... ok
+test_customer_card_is_grounded (test_engine.DecisionTests.test_customer_card_is_grounded) ... ok
+test_direct_review_on_short_file (test_engine.DecisionTests.test_direct_review_on_short_file) ... ok
+test_duplicates_and_unknown_flags_rejected (test_engine.DecisionTests.test_duplicates_and_unknown_flags_rejected) ... ok
+test_failed_second_call_preserves_original (test_engine.DecisionTests.test_failed_second_call_preserves_original) ... ok
+test_five_single_flags_do_not_affect_guarded_score (test_engine.DecisionTests.test_five_single_flags_do_not_affect_guarded_score) ... ok
+test_interaction_is_not_additive (test_engine.DecisionTests.test_interaction_is_not_additive) ... ok
+test_malformed_model_responses_hold (test_engine.DecisionTests.test_malformed_model_responses_hold) ... ok
+test_model_interface_preserves_verified_facts (test_engine.DecisionTests.test_model_interface_preserves_verified_facts) ... ok
+test_no_recheck_when_nothing_removed (test_engine.DecisionTests.test_no_recheck_when_nothing_removed) ... ok
+test_no_unrequested_or_repeated_override (test_engine.DecisionTests.test_no_unrequested_or_repeated_override) ... ok
+test_real_shortfall_still_declined (test_engine.DecisionTests.test_real_shortfall_still_declined) ... ok
+test_reproducible_financing_example (test_engine.DecisionTests.test_reproducible_financing_example) ... ok
+test_short_history_always_waits (test_engine.DecisionTests.test_short_history_always_waits) ... ok
+test_stress_verified_inputs (test_engine.DecisionTests.test_stress_verified_inputs) ... ok
+test_unexpected_drop_goes_to_review (test_engine.DecisionTests.test_unexpected_drop_goes_to_review) ... ok
+test_aggregate_counts_reconcile (test_engine.MetricTests.test_aggregate_counts_reconcile) ... ok
+test_cfr_drop_all_flows_and_groups (test_engine.MetricTests.test_cfr_drop_all_flows_and_groups) ... ok
+test_exposure_and_cost_are_reported (test_engine.MetricTests.test_exposure_and_cost_are_reported) ... ok
+test_hand_computed_denominators (test_engine.MetricTests.test_hand_computed_denominators) ... ok
+test_manual_override_not_in_batch (test_engine.MetricTests.test_manual_override_not_in_batch) ... ok
+test_no_positive_label_is_not_zero_gap (test_engine.MetricTests.test_no_positive_label_is_not_zero_gap) ... ok
+test_seed_and_coverage (test_engine.MetricTests.test_seed_and_coverage) ... ok
+test_browser_json_matches_actual_engine (test_evidence.EvidenceTests.test_browser_json_matches_actual_engine) ... ok
+test_hidden_signal_breaks_parity (test_evidence.EvidenceTests.test_hidden_signal_breaks_parity) ... ok
+test_html_and_json_exports_agree (test_evidence.EvidenceTests.test_html_and_json_exports_agree) ... ok
+test_machine_report_matches_counts (test_evidence.EvidenceTests.test_machine_report_matches_counts) ... ok
+test_pooled_denominators (test_evidence.EvidenceTests.test_pooled_denominators) ... ok
+test_catalogue (test_http.HttpTests.test_catalogue) ... ok
+test_handoff_roundtrip (test_http.HttpTests.test_handoff_roundtrip) ... ok
+test_json_encoding_and_length (test_http.HttpTests.test_json_encoding_and_length) ... ok
+test_local_assets_and_policy (test_http.HttpTests.test_local_assets_and_policy) ... ok
+test_no_filesystem_or_query_access (test_http.HttpTests.test_no_filesystem_or_query_access) ... ok
+test_no_foreign_origin_or_host (test_http.HttpTests.test_no_foreign_origin_or_host) ... ok
+test_reject_extra_missing_and_invalid (test_http.HttpTests.test_reject_extra_missing_and_invalid) ... ok
+test_run_contains_replayable_evidence (test_http.HttpTests.test_run_contains_replayable_evidence) ... ok
+test_all_valid_review_paths_match_python (test_portable.PortableTests.test_all_valid_review_paths_match_python) ... ok
+test_reports_and_catalogue_match_python (test_portable.PortableTests.test_reports_and_catalogue_match_python) ... ok
+test_same_code_without_external_assets (test_portable.PortableTests.test_same_code_without_external_assets) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.331s
+
+OK

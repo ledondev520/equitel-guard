@@ -1,0 +1,33 @@
+{
+  "targeted": {
+    "checked_files": 21,
+    "tests_run": [
+      "tests/test_accessibility.py",
+      "tests/test_engine.py",
+      "tests/test_evidence.py",
+      "tests/test_http.py",
+      "tests/test_portable.py"
+    ],
+    "tests_ok": true,
+    "gate_ok": true,
+    "line_limit_violations": [],
+    "compile_errors": []
+  },
+  "all_phase_tests": {
+    "status": "completed",
+    "exit_code": 0
+  },
+  "web_and_launcher_syntax": "pass",
+  "repo": "repo-gate: PASS (764 paths, 0 findings)",
+  "direct_inspection_of_ignored_delivery": {
+    "inputs": 38,
+    "findings": 0
+  },
+  "engineering": {
+    "ok": true,
+    "issues": [],
+    "warnings": [],
+    "mode": "lightweight",
+    "entry_count": 21
+  }
+}

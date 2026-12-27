@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "mode": "isolated child, loopback socket policy, no API keys",
+  "asset_bytes": {
+    "/": 5345,
+    "/app.js": 15847,
+    "/style.css": 7926
+  },
+  "services": {
+    "device": [
+      52,
+      68,
+      "override verified"
+    ],
+    "credit": [
+      51,
+      69,
+      "override verified"
+    ],
+    "collections": [
+      48,
+      58,
+      "override verified"
+    ],
+    "retention": [
+      51,
+      62,
+      "override verified"
+    ]
+  }
+}

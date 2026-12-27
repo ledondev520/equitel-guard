@@ -1,0 +1,45 @@
+{
+  "workflow": {
+    "viewport": 1320,
+    "overflow": false,
+    "targets": 22,
+    "small": [],
+    "controlFont": 13.3333,
+    "status": "Device financing. Without guard, Decline. With guard, Offer. You can get a phone payment plan.",
+    "errors": false,
+    "focus": ""
+  },
+  "network": 0,
+  "final": {
+    "viewport": 1320,
+    "overflow": false,
+    "targets": 22,
+    "small": [],
+    "controlFont": 13.3333,
+    "status": "Device financing. Without guard, Decline. With guard, Offer. You can get a phone payment plan.",
+    "errors": false,
+    "focus": "cardTitle"
+  },
+  "downloads": [
+    "EquiTel-device.json",
+    "EquiTel-device.html"
+  ],
+  "audit": {
+    "version": "4.11.2",
+    "pass": 27,
+    "manual": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  "spacing": {
+    "viewport": 320,
+    "overflow": false,
+    "targets": 22,
+    "small": [],
+    "controlFont": 16,
+    "status": "HTML report prepared.",
+    "errors": false,
+    "focus": "html"
+  }
+}

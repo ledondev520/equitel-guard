@@ -1,0 +1,21 @@
+{
+  "voice": {
+    "local": true,
+    "match": true,
+    "stopLabel": "Stop reading",
+    "stopped": true,
+    "missingVoice": "No local English voice is ready. Use the text on the decision card.",
+    "simulation": "Speech output intercepted. No sound test."
+  },
+  "report": {
+    "w": 320,
+    "overflow": false,
+    "action": "offer"
+  },
+  "axe": {
+    "version": "4.11.2",
+    "pass": 9,
+    "manual": [],
+    "violations": []
+  }
+}

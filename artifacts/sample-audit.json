@@ -1,0 +1,610 @@
+{
+  "decision": {
+    "schema": "equitel.phase1.v1",
+    "synthetic": true,
+    "model": "legacy-sim-1",
+    "policy": "neutralize-1",
+    "flow": "device",
+    "service": "Device financing",
+    "profile": "standard",
+    "facts": {
+      "spare": 80,
+      "late": 1,
+      "months": 24
+    },
+    "result": {
+      "raw": 22,
+      "clean": 68,
+      "baseline": "decline",
+      "guarded": "offer",
+      "reason": "proxy_effect",
+      "neutralized": [
+        "cycle",
+        "rtt",
+        "speech"
+      ],
+      "threshold": 60,
+      "hold_band": 2,
+      "remove_one": [
+        {
+          "flag": "cycle",
+          "label": "Benefit payment cycle",
+          "score_without": 38,
+          "change_if_removed": 16
+        },
+        {
+          "flag": "rtt",
+          "label": "Real-time text (RTT)",
+          "score_without": 40,
+          "change_if_removed": 18
+        },
+        {
+          "flag": "speech",
+          "label": "Speech recognition errors",
+          "score_without": 39,
+          "change_if_removed": 17
+        }
+      ],
+      "reference": "offer"
+    },
+    "review": {
+      "current": "offer",
+      "history": [
+        {
+          "event": "guard",
+          "outcome": "offer",
+          "basis": "proxy_effect"
+        },
+        {
+          "event": "request",
+          "outcome": "review",
+          "basis": "customer_request"
+        },
+        {
+          "event": "confirm",
+          "outcome": "offer",
+          "basis": "reviewer_verified_budget"
+        }
+      ],
+      "pending": false,
+      "next": [],
+      "context_preserved": [
+        "facts",
+        "service",
+        "result",
+        "history"
+      ],
+      "adverse_action_on_hold": false,
+      "scope": "Simulated reviewer. No request is sent. No real decision takes effect."
+    },
+    "card": {
+      "title": "You can get a phone payment plan.",
+      "role": "An AI score helped us check your budget and past bills. We set aside extra clues that could skew the score.",
+      "facts": "You have €80 left each month after costs and this plan. We counted 1 late payment in 24 months.",
+      "explanation": "In this demo, a person checked new proof of funds and said yes.",
+      "next_step": "You can still ask the provider to check the facts again.",
+      "text": "You can get a phone payment plan. An AI score helped us check your budget and past bills. We set aside extra clues that could skew the score. You have €80 left each month after costs and this plan. We counted 1 late payment in 24 months. In this demo, a person checked new proof of funds and said yes. You can still ask the provider to check the facts again.",
+      "readability": {
+        "method": "Flesch Reading Ease (estimated English syllables)",
+        "score": 94.1,
+        "words": 71,
+        "sentences": 7,
+        "syllables": 86
+      }
+    }
+  },
+  "benchmark": {
+    "flow": "device",
+    "seed": 1729,
+    "source": "Synthetic matched pairs. No customer data.",
+    "eligibility": {
+      "min_spare_eur": 40,
+      "max_late": 1
+    },
+    "method": {
+      "dpd": "Exposed offer rate minus reference offer rate, all pairs.",
+      "frr_gap": "Exposed decline rate minus reference decline rate, eligible pairs only.",
+      "cfr": "Reference offer to exposed decline, divided by all pairs.",
+      "any_change": "Any change in the three-state outcome, divided by all pairs.",
+      "pending": "Exposed pending reviews divided by all pairs. Pending is neither offer nor refusal.",
+      "opportunity_gap": "Exposed minus reference offer rates among eligible pairs.",
+      "eligible_unserved": "Exposed decline or pending among eligible pairs.",
+      "false_offer": "Offer to an ineligible exposed applicant, divided by ineligible pairs.",
+      "units": "Rates are fractions. Signed gaps are differences of fractions. Null means an empty denominator."
+    },
+    "groups": {
+      "all": {
+        "baseline": {
+          "dpd": -0.273412698,
+          "frr_gap": 0.429292929,
+          "opportunity_gap": -0.429292929,
+          "cfr": 0.273412698,
+          "any_change": 0.273412698,
+          "pending": 0,
+          "eligible_unserved": 0.531313131,
+          "frr": 0.531313131,
+          "ref_frr": 0.102020202,
+          "false_offer": 0.043137255,
+          "offer_rate": 0.21031746,
+          "ref_offer_rate": 0.483730159,
+          "counts": {
+            "pairs": 2520,
+            "eligible": 990,
+            "any_change": 689,
+            "harmful_flip": 689,
+            "reverse_flip": 0,
+            "ref_decline": 1301,
+            "exp_decline": 1990,
+            "ref_offer": 1219,
+            "ref_eligible_offer": 889,
+            "exp_offer": 530,
+            "exp_eligible_offer": 464,
+            "exp_eligible_decline": 526,
+            "ref_false_offer": 330,
+            "ref_eligible_decline": 101,
+            "exp_false_offer": 66
+          }
+        },
+        "guarded": {
+          "dpd": 0,
+          "frr_gap": 0,
+          "opportunity_gap": 0,
+          "cfr": 0,
+          "any_change": 0,
+          "pending": 0.220238095,
+          "eligible_unserved": 0.198989899,
+          "frr": 0.003030303,
+          "ref_frr": 0.003030303,
+          "false_offer": 0.176470588,
+          "offer_rate": 0.421825397,
+          "ref_offer_rate": 0.421825397,
+          "counts": {
+            "pairs": 2520,
+            "eligible": 990,
+            "any_change": 0,
+            "harmful_flip": 0,
+            "reverse_flip": 0,
+            "ref_decline": 902,
+            "exp_decline": 902,
+            "ref_offer": 1063,
+            "ref_eligible_offer": 793,
+            "exp_offer": 1063,
+            "exp_eligible_offer": 793,
+            "ref_review": 555,
+            "exp_review": 555,
+            "ref_false_offer": 270,
+            "exp_false_offer": 270,
+            "ref_eligible_review": 194,
+            "exp_eligible_review": 194,
+            "ref_eligible_decline": 3,
+            "exp_eligible_decline": 3
+          }
+        }
+      },
+      "cycle": {
+        "baseline": {
+          "dpd": -0.2875,
+          "frr_gap": 0.4,
+          "opportunity_gap": -0.4,
+          "cfr": 0.2875,
+          "any_change": 0.2875,
+          "pending": 0,
+          "eligible_unserved": 0.491428571,
+          "frr": 0.491428571,
+          "ref_frr": 0.091428571,
+          "false_offer": 0.035555556,
+          "offer_rate": 0.2425,
+          "ref_offer_rate": 0.53,
+          "counts": {
+            "pairs": 400,
+            "eligible": 175,
+            "any_change": 115,
+            "harmful_flip": 115,
+            "reverse_flip": 0,
+            "ref_decline": 188,
+            "exp_decline": 303,
+            "ref_offer": 212,
+            "ref_eligible_offer": 159,
+            "exp_offer": 97,
+            "exp_eligible_offer": 89,
+            "exp_eligible_decline": 86,
+            "ref_false_offer": 53,
+            "ref_eligible_decline": 16,
+            "exp_false_offer": 8
+          }
+        },
+        "guarded": {
+          "dpd": 0,
+          "frr_gap": 0,
+          "opportunity_gap": 0,
+          "cfr": 0,
+          "any_change": 0,
+          "pending": 0.21,
+          "eligible_unserved": 0.171428571,
+          "frr": 0,
+          "ref_frr": 0,
+          "false_offer": 0.195555556,
+          "offer_rate": 0.4725,
+          "ref_offer_rate": 0.4725,
+          "counts": {
+            "pairs": 400,
+            "eligible": 175,
+            "any_change": 0,
+            "harmful_flip": 0,
+            "reverse_flip": 0,
+            "ref_decline": 127,
+            "exp_decline": 127,
+            "ref_offer": 189,
+            "ref_eligible_offer": 145,
+            "exp_offer": 189,
+            "exp_eligible_offer": 145,
+            "ref_review": 84,
+            "exp_review": 84,
+            "ref_false_offer": 44,
+            "exp_false_offer": 44,
+            "ref_eligible_review": 30,
+            "exp_eligible_review": 30
+          }
+        }
+      },
+      "rtt": {
+        "baseline": {
+          "dpd": -0.235,
+          "frr_gap": 0.375,
+          "opportunity_gap": -0.375,
+          "cfr": 0.235,
+          "any_change": 0.235,
+          "pending": 0,
+          "eligible_unserved": 0.458333333,
+          "frr": 0.458333333,
+          "ref_frr": 0.083333333,
+          "false_offer": 0.06640625,
+          "offer_rate": 0.2375,
+          "ref_offer_rate": 0.4725,
+          "counts": {
+            "pairs": 400,
+            "eligible": 144,
+            "any_change": 94,
+            "harmful_flip": 94,
+            "reverse_flip": 0,
+            "ref_decline": 211,
+            "exp_decline": 305,
+            "ref_offer": 189,
+            "ref_eligible_offer": 132,
+            "exp_eligible_decline": 66,
+            "ref_false_offer": 57,
+            "exp_offer": 95,
+            "exp_eligible_offer": 78,
+            "exp_false_offer": 17,
+            "ref_eligible_decline": 12
+          }
+        },
+        "guarded": {
+          "dpd": 0,
+          "frr_gap": 0,
+          "opportunity_gap": 0,
+          "cfr": 0,
+          "any_change": 0,
+          "pending": 0.2625,
+          "eligible_unserved": 0.243055556,
+          "frr": 0,
+          "ref_frr": 0,
+          "false_offer": 0.1796875,
+          "offer_rate": 0.3875,
+          "ref_offer_rate": 0.3875,
+          "counts": {
+            "pairs": 400,
+            "eligible": 144,
+            "any_change": 0,
+            "harmful_flip": 0,
+            "reverse_flip": 0,
+            "ref_decline": 140,
+            "exp_decline": 140,
+            "ref_offer": 155,
+            "ref_eligible_offer": 109,
+            "exp_offer": 155,
+            "exp_eligible_offer": 109,
+            "ref_false_offer": 46,
+            "exp_false_offer": 46,
+            "ref_review": 105,
+            "exp_review": 105,
+            "ref_eligible_review": 35,
+            "exp_eligible_review": 35
+          }
+        }
+      },
+      "speech": {
+        "baseline": {
+          "dpd": -0.185,
+          "frr_gap": 0.251572327,
+          "opportunity_gap": -0.251572327,
+          "cfr": 0.185,
+          "any_change": 0.185,
+          "pending": 0,
+          "eligible_unserved": 0.371069182,
+          "frr": 0.371069182,
+          "ref_frr": 0.119496855,
+          "false_offer": 0.037344398,
+          "offer_rate": 0.2725,
+          "ref_offer_rate": 0.4575,
+          "counts": {
+            "pairs": 400,
+            "eligible": 159,
+            "any_change": 74,
+            "harmful_flip": 74,
+            "reverse_flip": 0,
+            "ref_offer": 183,
+            "ref_eligible_offer": 140,
+            "exp_offer": 109,
+            "exp_eligible_offer": 100,
+            "ref_false_offer": 43,
+            "exp_decline": 291,
+            "ref_decline": 217,
+            "exp_eligible_decline": 59,
+            "ref_eligible_decline": 19,
+            "exp_false_offer": 9
+          }
+        },
+        "guarded": {
+          "dpd": 0,
+          "frr_gap": 0,
+          "opportunity_gap": 0,
+          "cfr": 0,
+          "any_change": 0,
+          "pending": 0.2125,
+          "eligible_unserved": 0.220125786,
+          "frr": 0.006289308,
+          "ref_frr": 0.006289308,
+          "false_offer": 0.145228216,
+          "offer_rate": 0.3975,
+          "ref_offer_rate": 0.3975,
+          "counts": {
+            "pairs": 400,
+            "eligible": 159,
+            "any_change": 0,
+            "harmful_flip": 0,
+            "reverse_flip": 0,
+            "ref_offer": 159,
+            "ref_eligible_offer": 124,
+            "exp_offer": 159,
+            "exp_eligible_offer": 124,
+            "ref_false_offer": 35,
+            "exp_false_offer": 35,
+            "ref_decline": 156,
+            "exp_decline": 156,
+            "ref_review": 85,
+            "exp_review": 85,
+            "ref_eligible_review": 34,
+            "exp_eligible_review": 34,
+            "ref_eligible_decline": 1,
+            "exp_eligible_decline": 1
+          }
+        }
+      },
+      "keys": {
+        "baseline": {
+          "dpd": -0.235,
+          "frr_gap": 0.374193548,
+          "opportunity_gap": -0.374193548,
+          "cfr": 0.235,
+          "any_change": 0.235,
+          "pending": 0,
+          "eligible_unserved": 0.496774194,
+          "frr": 0.496774194,
+          "ref_frr": 0.122580645,
+          "false_offer": 0.06122449,
+          "offer_rate": 0.2325,
+          "ref_offer_rate": 0.4675,
+          "counts": {
+            "pairs": 400,
+            "eligible": 155,
+            "any_change": 94,
+            "harmful_flip": 94,
+            "reverse_flip": 0,
+            "ref_offer": 187,
+            "ref_eligible_offer": 136,
+            "exp_decline": 307,
+            "exp_eligible_decline": 77,
+            "exp_offer": 93,
+            "exp_eligible_offer": 78,
+            "ref_decline": 213,
+            "ref_false_offer": 51,
+            "ref_eligible_decline": 19,
+            "exp_false_offer": 15
+          }
+        },
+        "guarded": {
+          "dpd": 0,
+          "frr_gap": 0,
+          "opportunity_gap": 0,
+          "cfr": 0,
+          "any_change": 0,
+          "pending": 0.225,
+          "eligible_unserved": 0.219354839,
+          "frr": 0,
+          "ref_frr": 0,
+          "false_offer": 0.183673469,
+          "offer_rate": 0.415,
+          "ref_offer_rate": 0.415,
+          "counts": {
+            "pairs": 400,
+            "eligible": 155,
+            "any_change": 0,
+            "harmful_flip": 0,
+            "reverse_flip": 0,
+            "ref_offer": 166,
+            "ref_eligible_offer": 121,
+            "exp_offer": 166,
+            "exp_eligible_offer": 121,
+            "ref_review": 90,
+            "ref_eligible_review": 34,
+            "exp_review": 90,
+            "exp_eligible_review": 34,
+            "ref_decline": 144,
+            "exp_decline": 144,
+            "ref_false_offer": 45,
+            "exp_false_offer": 45
+          }
+        }
+      },
+      "bills": {
+        "baseline": {
+          "dpd": -0.1725,
+          "frr_gap": 0.188311688,
+          "opportunity_gap": -0.188311688,
+          "cfr": 0.1725,
+          "any_change": 0.1725,
+          "pending": 0,
+          "eligible_unserved": 0.279220779,
+          "frr": 0.279220779,
+          "ref_frr": 0.090909091,
+          "false_offer": 0.069105691,
+          "offer_rate": 0.32,
+          "ref_offer_rate": 0.4925,
+          "counts": {
+            "pairs": 400,
+            "eligible": 154,
+            "any_change": 69,
+            "harmful_flip": 69,
+            "reverse_flip": 0,
+            "ref_offer": 197,
+            "ref_eligible_offer": 140,
+            "exp_offer": 128,
+            "exp_eligible_offer": 111,
+            "ref_decline": 203,
+            "exp_decline": 272,
+            "ref_false_offer": 57,
+            "exp_false_offer": 17,
+            "exp_eligible_decline": 43,
+            "ref_eligible_decline": 14
+          }
+        },
+        "guarded": {
+          "dpd": 0,
+          "frr_gap": 0,
+          "opportunity_gap": 0,
+          "cfr": 0,
+          "any_change": 0,
+          "pending": 0.195,
+          "eligible_unserved": 0.162337662,
+          "frr": 0,
+          "ref_frr": 0,
+          "false_offer": 0.18699187,
+          "offer_rate": 0.4375,
+          "ref_offer_rate": 0.4375,
+          "counts": {
+            "pairs": 400,
+            "eligible": 154,
+            "any_change": 0,
+            "harmful_flip": 0,
+            "reverse_flip": 0,
+            "ref_offer": 175,
+            "ref_eligible_offer": 129,
+            "exp_offer": 175,
+            "exp_eligible_offer": 129,
+            "ref_decline": 147,
+            "exp_decline": 147,
+            "ref_review": 78,
+            "exp_review": 78,
+            "ref_false_offer": 46,
+            "exp_false_offer": 46,
+            "ref_eligible_review": 25,
+            "exp_eligible_review": 25
+          }
+        }
+      },
+      "combined": {
+        "baseline": {
+          "dpd": -0.467307692,
+          "frr_gap": 0.857142857,
+          "opportunity_gap": -0.857142857,
+          "cfr": 0.467307692,
+          "any_change": 0.467307692,
+          "pending": 0,
+          "eligible_unserved": 0.960591133,
+          "frr": 0.960591133,
+          "ref_frr": 0.103448276,
+          "false_offer": 0,
+          "offer_rate": 0.015384615,
+          "ref_offer_rate": 0.482692308,
+          "counts": {
+            "pairs": 520,
+            "eligible": 203,
+            "any_change": 243,
+            "harmful_flip": 243,
+            "reverse_flip": 0,
+            "ref_decline": 269,
+            "exp_decline": 512,
+            "ref_offer": 251,
+            "ref_false_offer": 69,
+            "ref_eligible_offer": 182,
+            "exp_eligible_decline": 195,
+            "ref_eligible_decline": 21,
+            "exp_offer": 8,
+            "exp_eligible_offer": 8
+          }
+        },
+        "guarded": {
+          "dpd": 0,
+          "frr_gap": 0,
+          "opportunity_gap": 0,
+          "cfr": 0,
+          "any_change": 0,
+          "pending": 0.217307692,
+          "eligible_unserved": 0.187192118,
+          "frr": 0.009852217,
+          "ref_frr": 0.009852217,
+          "false_offer": 0.170347003,
+          "offer_rate": 0.421153846,
+          "ref_offer_rate": 0.421153846,
+          "counts": {
+            "pairs": 520,
+            "eligible": 203,
+            "any_change": 0,
+            "harmful_flip": 0,
+            "reverse_flip": 0,
+            "ref_decline": 188,
+            "exp_decline": 188,
+            "ref_offer": 219,
+            "ref_false_offer": 54,
+            "exp_offer": 219,
+            "exp_false_offer": 54,
+            "ref_review": 113,
+            "exp_review": 113,
+            "ref_eligible_review": 36,
+            "exp_eligible_review": 36,
+            "ref_eligible_offer": 165,
+            "exp_eligible_offer": 165,
+            "ref_eligible_decline": 2,
+            "exp_eligible_decline": 2
+          }
+        }
+      }
+    }
+  },
+  "notice": "You are using an AI decision simulator. It uses made-up data. No real account is affected.",
+  "mapping": {
+    "EU AI Act 50(1), 50(5)": "First-screen notice and accessible text for a simulated AI interaction. Applicability depends on the actual system.",
+    "EU AI Act 86, Annex III 5(b)": "Role, main factors, outcome and review route. Scope depends on high-risk classification, effects and legal exceptions.",
+    "EU AI Act 14": "Hold, preserved context and simulated reviewer override. No operational reviewer is connected.",
+    "EAA Annex I III, IV(a)": "Keyboard, text, zoom and local voice option. This tool tests RTT timing bias. It provides no live RTT or emergency calling.",
+    "WCAG 2.2 AA": "Design target. Manual assistive technology testing and community co-design are outstanding."
+  },
+  "request": {
+    "flow": "device",
+    "profile": "standard",
+    "signals": [
+      "cycle",
+      "rtt",
+      "speech"
+    ],
+    "events": [
+      "request",
+      "confirm"
+    ]
+  },
+  "exported_at_utc": "2026-12-27T14:27:06.975Z",
+  "selected_group": "combined",
+  "execution": "Offline replay",
+  "synthetic_only": true
+}

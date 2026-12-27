@@ -1,0 +1,81 @@
+{
+  "desktop": {
+    "viewport": 1400,
+    "overflow": false,
+    "targets": 22,
+    "small": [],
+    "controlFont": 13.3333,
+    "status": "Device financing. Without guard, Decline. With guard, Offer. You can get a phone payment plan.",
+    "errors": false,
+    "focus": ""
+  },
+  "desktopAxe": {
+    "version": "4.11.2",
+    "pass": 26,
+    "manual": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  "skip": [
+    "Skip to the decision",
+    "solid"
+  ],
+  "skipTarget": "lab",
+  "firstFormControl": "profile",
+  "noClues": "Original score 68/100",
+  "flowChecks": [
+    "Credit scoring. Without guard, Decline. With guard, Offer. You can get a higher monthly limit.",
+    "Collections. Without guard, Decline. With guard, Offer. You can get more time to pay.",
+    "Retention. Without guard, Decline. With guard, Offer. You can get a loyalty discount.",
+    "Device financing. Without guard, Decline. With guard, Offer. You can get a phone payment plan."
+  ],
+  "mobile": {
+    "viewport": 390,
+    "overflow": false,
+    "targets": 22,
+    "small": [],
+    "controlFont": 16,
+    "status": "Device financing. Without guard, Decline. With guard, Offer. You can get a phone payment plan.",
+    "errors": false,
+    "focus": ""
+  },
+  "mobileLarge": {
+    "viewport": 390,
+    "overflow": false,
+    "targets": 20,
+    "small": [],
+    "controlFont": 20,
+    "status": "Device financing. Without guard, Decline. With guard, Human check. Your request for a phone payment plan is on hold.",
+    "errors": false,
+    "focus": "plain"
+  },
+  "enhancedAxe": {
+    "version": "4.11.2",
+    "pass": 27,
+    "manual": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  "reflow": {
+    "viewport": 320,
+    "overflow": false,
+    "targets": 20,
+    "small": [],
+    "controlFont": 20,
+    "status": "Device financing. Without guard, Decline. With guard, Human check. Your request for a phone payment plan is on hold.",
+    "errors": false,
+    "focus": "confirm"
+  },
+  "reviewer": {
+    "viewport": 320,
+    "overflow": false,
+    "targets": 19,
+    "small": [],
+    "controlFont": 20,
+    "status": "Device financing. Without guard, Decline. With guard, Human check. You can get a phone payment plan.",
+    "errors": false,
+    "focus": "cardTitle"
+  }
+}

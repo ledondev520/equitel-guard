@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>EquiTel Guard · Fair decisions lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to the decision</a>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <svg width="39" height="44" aria-hidden="true" viewBox="0 0 40 44">
+        <path fill="currentColor" d="M20 1 38 8v12q0 13-18 23Q2 33 2 20V8Z"/>
+        <path stroke="var(--paper)" stroke-width="3.6" d="M10 16h20M10 24h20"/>
+      </svg>
+      <span>EquiTel <strong>Guard</strong></span>
+    </div>
+    <div role="group" aria-label="Accessibility" class="tools">
+      <button id="contrast" aria-pressed="false"><span aria-hidden="true">◐</span> High contrast</button>
+      <button id="large" aria-pressed="false"><b aria-hidden="true">A+</b> Large text</button>
+      <button id="plain" aria-pressed="false">Plain language</button>
+      <button id="read"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l6-5v18l-6-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><span id="speechLabel">Read card</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><p class="eyebrow">Fair decisions &nbsp; / &nbsp; Telecom lab</p>
+    <h1>Same budget. Fair outcome?</h1></div>
+    <p class="notice" id="notice">You are using an AI decision simulator. It uses made-up data. No real account is affected.</p>
+  </div>
+  <div id="flows" role="group" aria-label="Choose a service"></div>
+  <p id="status" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p id="error" role="alert" hidden></p>
+  <noscript>Turn on JavaScript for the simulator. The written benchmark also works offline.</noscript>
+  <section id="lab" tabindex="-1" aria-label="Decision simulator" aria-busy="true">
+    <div id="inputs" class="panel">
+      <h2>Test a case</h2>
+      <label for="profile">Payment profile</label>
+      <select id="profile"></select>
+      <p id="facts"></p>
+      <fieldset>
+        <legend>Change only these clues</legend>
+        <div id="signals"></div>
+      </fieldset>
+      <p class="small" id="hint"></p>
+      <button id="reset" class="link">Reset case</button>
+    </div>
+    <div id="results">
+      <div class="comparison">
+        <article aria-labelledby="before">
+          <h2 id="before">Without guard</h2>
+          <div id="rawMeter" class="meter"></div>
+          <p id="rawState" class="outcome"></p>
+          <p id="rawNote" class="desc"></p>
+        </article>
+        <article aria-labelledby="after">
+          <h2 id="after">With EquiTel Guard</h2>
+          <div id="cleanMeter" class="meter"></div>
+          <p id="cleanState" class="outcome"></p>
+          <p id="cleanNote" class="desc"></p>
+        </article>
+      </div>
+      <section class="panel card" aria-labelledby="cardTitle">
+        <div class="row"><h2 id="cardTitle" tabindex="-1">Your decision card</h2><span class="small technical" id="readability"></span></div>
+        <h3 id="verdict"></h3>
+        <p id="explain"></p>
+        <p id="next"></p>
+        <button class="primary" id="request">Ask for a human check</button>
+        <div id="operator" hidden>
+          <h3>Try the reviewer’s role</h3>
+          <p>Simulate new evidence. Pick the finding a person would record.</p>
+          <div class="actions">
+            <button id="confirm" class="primary">Funds confirmed · Offer</button>
+            <button id="insufficient">Shortfall found · Decline</button>
+          </div>
+        </div>
+        <p class="small" id="simulation"></p>
+        <ol id="timeline"></ol>
+        <button id="restart" hidden>Restart this decision</button>
+      </section>
+    </div>
+  </section>
+  <details class="panel technical" id="trace">
+    <summary>How the second score was calculated</summary>
+    <p id="reference"></p>
+    <ul id="effects"></ul>
+    <p>Each check removes one clue from the original case. Effects can overlap. The guard removes all selected clues together and uses the same model again. A short history or a score within two points of the cut-off goes to a person.</p>
+  </details>
+  <section class="panel" id="benchmark" aria-labelledby="batchTitle">
+    <div class="row">
+      <div><p class="eyebrow" id="scope"></p><h2 id="batchTitle">Twin audit</h2></div>
+      <div class="actions">
+        <button id="json">Export JSON</button>
+        <button id="html">Export HTML</button>
+      </div>
+    </div>
+    <p id="batchNote"></p>
+    <label class="technical" for="slice">Compare pairs by clue</label>
+    <select id="slice" class="technical"></select>
+    <p id="sample"></p>
+    <div id="metrics"></div>
+    <p class="small" id="caveat"></p>
+    <details class="technical">
+      <summary>Definitions and limits</summary>
+      <div id="definitions"></div>
+    </details>
+  </section>
+  <details class="panel" id="regulation">
+    <summary>Accessibility and legal scope</summary>
+    <div id="mapping"></div>
+  </details>
+  <footer><span>EquiTel Guard · Phase 1</span><span id="mode"></span></footer>
+</main>
+</body>
+</html>
